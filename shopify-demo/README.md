@@ -24,6 +24,7 @@ All brand copy, testimonials and product photos are placeholder demo content.
 | `sd-story`, `sd-review` | Arched-image brand story with stats, and a testimonial wall |
 | `sd-shipping-bar` | Free-shipping progress bar inside the cart drawer that updates with every cart change |
 | `sd-announcement` | Announcement strip above the header |
+| `sd-motion.js` | Motion layer: word-by-word headline reveals, staggered scroll reveals, count-up stats, hero image unveil and parallax, button and card hover effects. Fully off for visitors who prefer reduced motion |
 
 Scripts are tiny custom elements (`sd-quick-add.js`, `sd-bundle.js`) that use Shopify's
 `Shopify.actions.updateCart` / `openCart` standard actions, so they share the theme's own cart
@@ -33,10 +34,10 @@ drawer, counters and analytics events.
 
 ```
 theme/
-  assets/      saffron-dew.css, sd-quick-add.js, sd-bundle.js
+  assets/      saffron-dew.css, sd-quick-add.js, sd-bundle.js, sd-motion.js
   blocks/      the 11 sd-* blocks
   templates/   index.liquid (full), product-additions.liquid (what was added to the stock product template)
-  layout/      theme-additions.liquid (three one-line additions to the stock layout)
+  layout/      theme-additions.liquid (five one-line additions to the stock layout)
   locales/     sd.en.json and sd.en.schema.json (merge under "sd" in en.default.json / en.default.schema.json)
   config/      settings_data.json (palette, Playfair Display + Manrope, pill buttons)
 ```

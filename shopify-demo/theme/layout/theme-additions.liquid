@@ -15,3 +15,13 @@
      data-view-event-payload script, so the bar re-renders with every cart change:
 {%- endcomment -%}
           {% if cart.item_count > 0 %}{% block 'sd-shipping-bar', threshold: 75 %}{% endblock %}{% endif %}
+
+{%- comment -%}
+  4. In <head>, right after the saffron-dew.css tag (turns on the motion layer before first paint):
+{%- endcomment -%}
+    <script>if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("sd-motion")</script>
+
+{%- comment -%}
+  5. Right before </body>:
+{%- endcomment -%}
+    <script type="module" src="{{ 'sd-motion.js' | asset_url }}"></script>
