@@ -1,0 +1,20 @@
+{% doc %}
+  Saffron & Dew announcement strip shown above the header.
+
+  @param {string} [class] - Additional CSS classes on the root.
+  @param {string} [attributes] - Additional HTML attributes on the root.
+
+  @category content
+  @renders p
+
+  @example
+  {% block 'sd-announcement' %}{% endblock %}
+{% enddoc %}
+<p class="sd-announce{{ class | prepend: ' ' }}"{% if attributes != blank %} {{ attributes }}{% endif %}>{{ 'sd.announcement_html' | t }}</p>
+
+{% schema %}
+{
+  "name": "t:sd.blocks.announcement",
+  "settings": []
+}
+{% endschema %}

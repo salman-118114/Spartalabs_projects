@@ -1,0 +1,16 @@
+{
+  "current": {
+    "color_palette": {
+      "surface": "#F7F1E8",
+      "on_surface": "#221A15",
+      "surface_2": "#EFE4D3",
+      "accent": "#B8651B",
+      "interactive": "#221A15"
+    },
+    "type_primary_font": "manrope_n4",
+    "type_heading_font": "playfair_display_n4",
+    "border_radius_buttons": "pill",
+    "border_radius_cards": "rounded",
+    "border_radius_forms": "rounded"
+  }
+}

@@ -1,0 +1,28 @@
+{% doc %}
+  Saffron & Dew disclosure row built on the native details element.
+
+  @param {string} title - Row title. @required
+  @param {boolean} [open] - Start expanded.
+  @param {boolean} [last] - Adds the closing rule under the last row.
+  @param {string} [class] - Additional CSS classes on the root.
+  @param {string} [attributes] - Additional HTML attributes on the root.
+
+  @category content
+  @renders details
+
+  @example
+  {% block 'sd-accordion', title: 'How to use' %}<p>Apply daily.</p>{% endblock %}
+{% enddoc %}
+<details class="sd-acc{% if last %} sd-acc--last{% endif %}{{ class | prepend: ' ' }}"{% if open %} open{% endif %}{% if attributes != blank %} {{ attributes }}{% endif %}>
+  <summary>{{ title | escape }}</summary>
+  <div class="sd-acc__body">{{ content }}</div>
+</details>
+
+{% schema %}
+{
+  "name": "t:sd.blocks.accordion",
+  "settings": [
+    { "type": "text", "id": "title", "label": "t:sd.settings.title" }
+  ]
+}
+{% endschema %}

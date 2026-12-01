@@ -1,0 +1,38 @@
+{% doc %}
+  Saffron & Dew free-shipping progress bar for the cart drawer. It is a visual nudge only: the
+  store's shipping rates decide what checkout actually charges.
+
+  @param {number} [threshold] - Free-shipping goal in whole currency units. Default 75.
+  @param {string} [class] - Additional CSS classes on the root.
+  @param {string} [attributes] - Additional HTML attributes on the root.
+
+  @category commerce
+  @renders div
+
+  @example
+  {% block 'sd-shipping-bar', threshold: 75 %}{% endblock %}
+{% enddoc %}
+{%- liquid
+  assign goal_units = threshold | default: 75
+  assign goal = goal_units | times: 100
+  assign remaining = goal | minus: cart.total_price
+  assign percent = cart.total_price | times: 100 | divided_by: goal | at_most: 100
+  assign remaining_money = remaining | money
+-%}
+<div class="sd-ship{{ class | prepend: ' ' }}"{% if attributes != blank %} {{ attributes }}{% endif %}>
+  {%- if remaining > 0 -%}
+    <p>{{ 'sd.ship.remaining_html' | t: amount: remaining_money }}</p>
+  {%- else -%}
+    <p>{{ 'sd.ship.unlocked' | t }}</p>
+  {%- endif -%}
+  <div class="sd-ship__track" role="progressbar" aria-label="{{ 'sd.ship.label' | t | escape }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ percent }}"><span style="width: {{ percent }}%"></span></div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sd.blocks.shipping_bar",
+  "settings": [
+    { "type": "number", "id": "threshold", "label": "t:sd.settings.threshold", "default": 75 }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,39 @@
+{% doc %}
+  Saffron & Dew split hero: caller-composed copy on the left, a full-bleed image on the right
+  and a floating product chip that links to the hero product.
+
+  @param {object} [image] - Hero image.
+  @param {object} [chip_product] - Product shown in the floating chip.
+  @param {string} [class] - Additional CSS classes on the root.
+  @param {string} [attributes] - Additional HTML attributes on the root.
+
+  @category content
+  @renders section
+
+  @example
+  {% block 'sd-hero', image: hero_image, chip_product: hero_product %}<h2>Title</h2>{% endblock %}
+{% enddoc %}
+<section class="sd-hero{{ class | prepend: ' ' }}"{% if attributes != blank %} {{ attributes }}{% endif %}>
+  <div class="sd-hero__copy">{{ content }}</div>
+  <div class="sd-hero__media">
+    {%- if image != blank -%}
+      {{ image | image_url: width: 1800 | image_tag: widths: '600,900,1200,1500,1800', sizes: '(min-width: 768px) 50vw, 100vw', loading: 'eager', fetchpriority: 'high', class: 'sd-hero__img', alt: '' }}
+    {%- endif -%}
+    {%- if chip_product != blank -%}
+      <a class="sd-hero__chip" href="{{ chip_product.url }}">
+        {{ chip_product.featured_image | image_url: width: 120 | image_tag: loading: 'eager', alt: '', width: 48, height: 48 }}
+        <span><small>{{ 'sd.hero.chip_label' | t }}</small><strong>{{ chip_product.title | escape }}</strong> &middot; <bdi>{{ chip_product.price_min | money }}</bdi></span>
+      </a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sd.blocks.hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "t:sd.settings.image" },
+    { "type": "product", "id": "chip_product", "label": "t:sd.settings.product" }
+  ]
+}
+{% endschema %}

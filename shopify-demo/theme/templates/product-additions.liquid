@@ -1,0 +1,46 @@
+{%- comment -%}
+  Additions to the stock templates/product.liquid, in page order.
+
+  1. Right after </s-product-form>:
+{%- endcomment -%}
+      {% block 'sd-perks' %}{% endblock %}
+
+{%- comment -%}
+  2. Right after the product description's closing {% endif %}:
+{%- endcomment -%}
+      {% block 'sd-bundle', product: product %}{% endblock %}
+      {%- liquid
+        assign acc_how = 'sd.pdp.how_title' | t
+        assign acc_ingredients = 'sd.pdp.ingredients_title' | t
+        assign acc_shipping = 'sd.pdp.shipping_title' | t
+      -%}
+      {% block 'sd-accordion', title: acc_how, open: true %}<p>{{ 'sd.pdp.how_body' | t }}</p>{% endblock %}
+      {% block 'sd-accordion', title: acc_ingredients %}<p>{{ 'sd.pdp.ingredients_body' | t }}</p>{% endblock %}
+      {% block 'sd-accordion', title: acc_shipping, last: true %}<p>{{ 'sd.pdp.shipping_body' | t }}</p>{% endblock %}
+
+{%- comment -%}
+  3. Right after </s-view-event>: a "Pairs beautifully with" grid from the bestsellers collection.
+{%- endcomment -%}
+  <section class="sd-section" style="padding-top:2rem" aria-labelledby="pdp-pairs-heading">
+    <div class="sd-section__head">
+      <div>
+        <p class="sd-eyebrow">{{ 'sd.pdp.pairs_eyebrow' | t }}</p>
+        <h2 class="sd-h2" id="pdp-pairs-heading">{{ 'sd.pdp.pairs_title_html' | t }}</h2>
+      </div>
+    </div>
+    <ul class="sd-grid" role="list">
+      {%- assign pairs_shown = 0 -%}
+      {%- for pair in collections['bestsellers'].products -%}
+        {%- if pair.id != product.id and pairs_shown < 4 -%}
+          {%- assign pairs_shown = pairs_shown | plus: 1 -%}
+          <li>{% block 'sd-product-card', product: pair %}{% endblock %}</li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </section>
+
+{%- comment -%}
+  4. With the template's other module scripts at the end:
+{%- endcomment -%}
+  <script type="module" src="{{ 'sd-bundle.js' | asset_url }}"></script>
+  <script type="module" src="{{ 'sd-quick-add.js' | asset_url }}"></script>

@@ -1,0 +1,69 @@
+{% doc %}
+  Saffron & Dew product card: image swaps to the second photo on hover and a quick add
+  button slides up to add the first available variant to the cart drawer.
+  The caller loads sd-quick-add.js once per page.
+
+  @param {object} product - Product to show. @required
+  @param {string} [badge] - Short label on the image. Sale items get a Save badge when this is blank.
+  @param {string} [sizes] - Image sizes attribute.
+  @param {string} [loading] - Image loading, lazy or eager.
+  @param {string} [class] - Additional CSS classes on the root.
+  @param {string} [attributes] - Additional HTML attributes on the root.
+
+  @category commerce
+  @renders article
+
+  @example
+  {% block 'sd-product-card', product: product %}{% endblock %}
+{% enddoc %}
+{%- liquid
+  assign card_variant = product.selected_or_first_available_variant
+  assign card_sizes = sizes | default: '(min-width: 1024px) 25vw, 50vw'
+  assign card_loading = loading | default: 'lazy'
+  assign second_image = product.images[1]
+  assign on_sale = false
+  if card_variant.compare_at_price > card_variant.price
+    assign on_sale = true
+  endif
+-%}
+<article class="sd-card{{ class | prepend: ' ' }}"{% if attributes != blank %} {{ attributes }}{% endif %}>
+  <div class="sd-card__media">
+    <a href="{{ product.url }}" class="sd-card__link" tabindex="-1" aria-hidden="true">
+      {%- if product.featured_image -%}
+        {{ product.featured_image | image_url: width: 900 | image_tag: widths: '360,540,720,900', sizes: card_sizes, loading: card_loading, class: 'sd-card__img', alt: '' }}
+      {%- endif -%}
+      {%- if second_image -%}
+        {{ second_image | image_url: width: 900 | image_tag: widths: '360,540,720,900', sizes: card_sizes, loading: 'lazy', class: 'sd-card__img sd-card__img--alt', alt: '' }}
+      {%- endif -%}
+    </a>
+    {%- if badge != blank -%}
+      <span class="sd-card__badge">{{ badge | escape }}</span>
+    {%- elsif on_sale -%}
+      <span class="sd-card__badge sd-card__badge--sale">{{ 'sd.card.save' | t }}</span>
+    {%- endif -%}
+    {%- if card_variant.available -%}
+      {%- assign quick_add_label = 'sd.card.quick_add_label' | t: title: product.title -%}
+      <sd-quick-add class="sd-card__add" data-variant-id="{{ card_variant.id }}" data-adding-label="{{ 'sd.card.adding' | t | escape }}">
+        <button type="button" class="sd-btn sd-btn--light" aria-label="{{ quick_add_label | escape }}">{{ 'sd.card.quick_add' | t }}</button>
+      </sd-quick-add>
+    {%- endif -%}
+  </div>
+  <div class="sd-card__info">
+    <h3 class="sd-card__title"><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+    {%- if product.type != blank -%}<p class="sd-card__type">{{ product.type | escape }}</p>{%- endif -%}
+    <p class="sd-card__price">
+      {%- if product.price_varies -%}{{ 'sd.card.from' | t }} {% endif -%}
+      <bdi>{{ product.price_min | money }}</bdi>
+      {%- if on_sale %} <s class="sd-card__was"><bdi>{{ card_variant.compare_at_price | money }}</bdi></s>{%- endif -%}
+    </p>
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "t:sd.blocks.product_card",
+  "settings": [
+    { "type": "product", "id": "product", "label": "t:sd.settings.product" }
+  ]
+}
+{% endschema %}

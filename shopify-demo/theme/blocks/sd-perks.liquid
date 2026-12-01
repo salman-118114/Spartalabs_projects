@@ -1,0 +1,24 @@
+{% doc %}
+  Saffron & Dew row of three reassurance perks under the add to cart button.
+
+  @param {string} [class] - Additional CSS classes on the root.
+  @param {string} [attributes] - Additional HTML attributes on the root.
+
+  @category commerce
+  @renders ul
+
+  @example
+  {% block 'sd-perks' %}{% endblock %}
+{% enddoc %}
+<ul class="sd-perks{{ class | prepend: ' ' }}" role="list"{% if attributes != blank %} {{ attributes }}{% endif %}>
+  <li><span aria-hidden="true">&#10022;</span>{{ 'sd.pdp.perk_1' | t }}</li>
+  <li><span aria-hidden="true">&#8635;</span>{{ 'sd.pdp.perk_2' | t }}</li>
+  <li><span aria-hidden="true">&#10047;</span>{{ 'sd.pdp.perk_3' | t }}</li>
+</ul>
+
+{% schema %}
+{
+  "name": "t:sd.blocks.perks",
+  "settings": []
+}
+{% endschema %}

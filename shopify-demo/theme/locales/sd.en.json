@@ -1,0 +1,90 @@
+{
+  "sd": {
+    "announcement_html": "Free shipping over $75 &nbsp;&middot;&nbsp; <span>New</span> The Glow Ritual Set, save $21",
+    "hero": {
+      "eyebrow": "Small-batch Ayurvedic skincare",
+      "title_html": "Glow that's <em>rooted</em> in ritual.",
+      "subtitle": "Kashmiri saffron, damask rose and wild turmeric, cold-pressed into modern formulas that calm, brighten and restore. Four steps. Visible glow.",
+      "cta_primary": "Shop the serum",
+      "cta_secondary": "Explore bestsellers",
+      "chip_label": "Bestseller",
+      "proof_1": "Vegan and cruelty-free",
+      "proof_2": "Made in small batches",
+      "proof_3": "Free shipping over $75"
+    },
+    "marquee": "Kashmiri saffron|Damask rose|Wild turmeric|Sandalwood|Kumkumadi oil|Gotu kola|Bakuchiol|Hyaluronic acid",
+    "steps": {
+      "eyebrow": "The ritual",
+      "title_html": "Four steps to <em>your</em> glow",
+      "note": "Every formula is built to layer, so the whole routine works harder than any one product alone.",
+      "step": "Step {{ number }}",
+      "count": "{{ count }} products"
+    },
+    "bestsellers": {
+      "eyebrow": "Most loved",
+      "title_html": "The <em>bestsellers</em>",
+      "view_all": "Shop all bestsellers"
+    },
+    "story": {
+      "eyebrow": "Our story",
+      "title_html": "Ancient botanicals, <em>modern</em> science",
+      "body": "Saffron & Dew began with a grandmother's kumkumadi recipe and a lab notebook. We pair time-honoured Ayurvedic botanicals with proven actives, then press them in small batches so every bottle arrives fresh.",
+      "seal": "Pressed in small batches",
+      "stat_1_value": "100%",
+      "stat_1_label": "Vegan formulas",
+      "stat_2_value": "0",
+      "stat_2_label": "Synthetic fragrance",
+      "stat_3_value": "4",
+      "stat_3_label": "Step ritual",
+      "cta": "Shop the Glow Ritual Set"
+    },
+    "reviews": {
+      "eyebrow": "Love notes",
+      "title_html": "Skin that <em>speaks</em> for itself",
+      "stars_label": "Rated 5 out of 5",
+      "r1_quote": "Three weeks in and my skin finally looks rested. The serum smells like a spice market in the best way.",
+      "r1_author": "Ananya, Mumbai",
+      "r1_detail": "Saffron Glow Serum",
+      "r2_quote": "The ritual set made my routine feel like a treat, not a chore. My dark spots have softened noticeably.",
+      "r2_author": "Meera, Bengaluru",
+      "r2_detail": "The Glow Ritual Set",
+      "r3_quote": "Dew Cream is the first moisturiser that sits well under makeup and still keeps me hydrated all day.",
+      "r3_author": "Riya, Delhi",
+      "r3_detail": "Dew Cream"
+    },
+    "card": {
+      "quick_add": "Quick add",
+      "quick_add_label": "Add {{ title }} to bag",
+      "adding": "Adding",
+      "from": "From",
+      "save": "Save",
+      "bestseller": "Bestseller"
+    },
+    "pdp": {
+      "perk_1": "Free shipping over $75",
+      "perk_2": "30-day happy skin returns",
+      "perk_3": "Vegan and cruelty-free",
+      "how_title": "How to use",
+      "how_body": "Morning and night, warm 2 to 3 drops between your palms and press into clean skin. Follow with Dew Cream, and finish with SPF in the morning.",
+      "ingredients_title": "Key ingredients",
+      "ingredients_body": "Kashmiri saffron to brighten, damask rose to soothe, and wild turmeric to even tone, in a lightweight base that absorbs in seconds.",
+      "shipping_title": "Shipping and returns",
+      "shipping_body": "Orders over $75 ship free. Not glowing yet? Return any product within 30 days, even opened.",
+      "pairs_eyebrow": "Complete the routine",
+      "pairs_title_html": "Pairs <em>beautifully</em> with"
+    },
+    "bundle": {
+      "title": "Complete your ritual",
+      "subtitle": "Tick the steps you want and add them all in one tap.",
+      "this_item": "This item",
+      "total": "Ritual total",
+      "add": "Add selected to bag",
+      "error": "We couldn't add those items. Please try again."
+    },
+    "ship": {
+      "label": "Progress to free shipping",
+      "remaining_html": "You're <strong>{{ amount }}</strong> away from free shipping",
+      "unlocked": "You've unlocked free shipping"
+    }
+  }
+}

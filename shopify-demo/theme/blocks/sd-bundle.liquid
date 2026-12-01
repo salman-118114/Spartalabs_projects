@@ -1,0 +1,72 @@
+{% doc %}
+  Saffron & Dew "Complete your ritual" bundle builder. Lists the current product plus up to two
+  partner products as ticked rows, shows the live total and adds every ticked item to the cart in
+  one request. The caller loads sd-bundle.js.
+
+  @param {object} product - The product on the page. @required
+  @param {string} [handles] - Comma-separated partner product handles, tried in order.
+  @param {string} [class] - Additional CSS classes on the root.
+  @param {string} [attributes] - Additional HTML attributes on the root.
+
+  @category commerce
+  @renders sd-bundle
+
+  @example
+  {% block 'sd-bundle', product: product, handles: 'dew-cream,mineral-veil-spf-40' %}{% endblock %}
+{% enddoc %}
+{%- liquid
+  assign partner_handles = handles | default: 'dew-cream,mineral-veil-spf-40,cooling-ice-roller,saffron-glow-serum' | split: ','
+  assign main_variant = product.selected_or_first_available_variant
+  assign bundle_total = 0
+  if main_variant.available
+    assign bundle_total = main_variant.price
+  endif
+  assign partner_count = 0
+-%}
+<sd-bundle class="sd-bundle{{ class | prepend: ' ' }}" data-money-format="{{ shop.money_format | escape }}" data-error-message="{{ 'sd.bundle.error' | t | escape }}"{% if attributes != blank %} {{ attributes }}{% endif %}>
+  <h3 class="sd-bundle__title">{{ 'sd.bundle.title' | t }}</h3>
+  <p class="sd-bundle__sub">{{ 'sd.bundle.subtitle' | t }}</p>
+  <ul class="sd-bundle__list" role="list">
+    {%- if main_variant.available -%}
+      <li>
+        <label class="sd-bundle__label">
+          <input class="sd-bundle__check" type="checkbox" checked data-variant-id="{{ main_variant.id }}" data-price="{{ main_variant.price }}">
+          <span class="sd-bundle__thumb">{{ product.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '', width: 56, height: 56 }}</span>
+          <span class="sd-bundle__name"><small>{{ 'sd.bundle.this_item' | t }}</small>{{ product.title | escape }}</span>
+          <span class="sd-bundle__price"><bdi>{{ main_variant.price | money }}</bdi></span>
+        </label>
+      </li>
+    {%- endif -%}
+    {%- for handle in partner_handles -%}
+      {%- assign partner = all_products[handle] -%}
+      {%- assign partner_variant = partner.selected_or_first_available_variant -%}
+      {%- if partner != blank and partner.id != product.id and partner_count < 2 and partner_variant.available -%}
+        {%- assign partner_count = partner_count | plus: 1 -%}
+        {%- assign bundle_total = bundle_total | plus: partner_variant.price -%}
+        <li>
+          <label class="sd-bundle__label">
+            <input class="sd-bundle__check" type="checkbox" checked data-variant-id="{{ partner_variant.id }}" data-price="{{ partner_variant.price }}">
+            <span class="sd-bundle__thumb">{{ partner.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '', width: 56, height: 56 }}</span>
+            <span class="sd-bundle__name">{{ partner.title | escape }}</span>
+            <span class="sd-bundle__price"><bdi>{{ partner_variant.price | money }}</bdi></span>
+          </label>
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+  <div class="sd-bundle__total">
+    <span>{{ 'sd.bundle.total' | t }}</span>
+    <strong data-sd-total><bdi>{{ bundle_total | money }}</bdi></strong>
+  </div>
+  <button type="button" class="sd-btn sd-btn--dark sd-btn--block" data-sd-add>{{ 'sd.bundle.add' | t }}</button>
+  <p class="sd-bundle__status" role="status" data-sd-status></p>
+</sd-bundle>
+
+{% schema %}
+{
+  "name": "t:sd.blocks.bundle",
+  "settings": [
+    { "type": "text", "id": "handles", "label": "t:sd.settings.handles" }
+  ]
+}
+{% endschema %}

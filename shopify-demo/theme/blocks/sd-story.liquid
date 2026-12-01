@@ -1,0 +1,33 @@
+{% doc %}
+  Saffron & Dew brand story: an arched image with a rotated seal beside caller-composed copy.
+
+  @param {object} [image] - Story image.
+  @param {string} [seal] - Short text inside the round seal.
+  @param {string} [class] - Additional CSS classes on the root.
+  @param {string} [attributes] - Additional HTML attributes on the root.
+
+  @category content
+  @renders div
+
+  @example
+  {% block 'sd-story', image: story_image %}<h2>Our story</h2>{% endblock %}
+{% enddoc %}
+<div class="sd-story{{ class | prepend: ' ' }}"{% if attributes != blank %} {{ attributes }}{% endif %}>
+  <div class="sd-story__media">
+    {%- if image != blank -%}
+      {{ image | image_url: width: 1200 | image_tag: widths: '500,800,1000,1200', sizes: '(min-width: 900px) 45vw, 100vw', loading: 'lazy', class: 'sd-story__img', alt: '' }}
+    {%- endif -%}
+    {%- if seal != blank -%}<span class="sd-story__seal" aria-hidden="true">{{ seal | escape }}</span>{%- endif -%}
+  </div>
+  <div class="sd-story__copy">{{ content }}</div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sd.blocks.story",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "t:sd.settings.image" },
+    { "type": "text", "id": "seal", "label": "t:sd.settings.seal" }
+  ]
+}
+{% endschema %}

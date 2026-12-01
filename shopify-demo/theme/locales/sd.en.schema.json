@@ -1,0 +1,30 @@
+{
+  "sd": {
+    "blocks": {
+      "announcement": "Announcement strip",
+      "hero": "Saffron hero",
+      "marquee": "Ingredient marquee",
+      "collection_tile": "Ritual step tile",
+      "product_card": "Product card with quick add",
+      "story": "Brand story",
+      "review": "Testimonial",
+      "perks": "Product perks",
+      "bundle": "Complete your ritual bundle",
+      "accordion": "Accordion row",
+      "shipping_bar": "Free shipping bar"
+    },
+    "settings": {
+      "image": "Image",
+      "product": "Product",
+      "collection": "Collection",
+      "items": "Items, separated by |",
+      "seal": "Seal text",
+      "quote": "Quote",
+      "author": "Author",
+      "detail": "Detail",
+      "handles": "Partner product handles, comma separated",
+      "title": "Title",
+      "threshold": "Free shipping threshold"
+    }
+  }
+}

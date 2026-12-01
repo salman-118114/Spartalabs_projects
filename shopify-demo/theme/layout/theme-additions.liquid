@@ -1,0 +1,17 @@
+{%- comment -%}
+  Three one-line additions to the stock layout/theme.liquid.
+
+  1. In <head>, right after the styles.min.css stylesheet tag:
+{%- endcomment -%}
+    {{ 'saffron-dew.css' | asset_url | stylesheet_tag }}
+
+{%- comment -%}
+  2. In <body>, right before {% block 'header' %}:
+{%- endcomment -%}
+    {% block 'sd-announcement' %}{% endblock %}
+
+{%- comment -%}
+  3. Inside the cart drawer's {% partial 'cart-drawer' %}, right after the
+     data-view-event-payload script, so the bar re-renders with every cart change:
+{%- endcomment -%}
+          {% if cart.item_count > 0 %}{% block 'sd-shipping-bar', threshold: 75 %}{% endblock %}{% endif %}

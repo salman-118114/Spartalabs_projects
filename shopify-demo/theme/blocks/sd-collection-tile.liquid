@@ -1,0 +1,35 @@
+{% doc %}
+  Saffron & Dew ritual-step tile: a tall image card for one collection with its step number,
+  title and product count.
+
+  @param {object} collection - Collection the tile links to. @required
+  @param {string} [step] - Step label such as 01.
+  @param {string} [class] - Additional CSS classes on the root.
+  @param {string} [attributes] - Additional HTML attributes on the root.
+
+  @category commerce
+  @renders a
+
+  @example
+  {% block 'sd-collection-tile', collection: collections.cleanse, step: '01' %}{% endblock %}
+{% enddoc %}
+{%- assign tile_image = collection.image | default: collection.products.first.featured_image -%}
+<a class="sd-tile{{ class | prepend: ' ' }}" href="{{ collection.url }}"{% if attributes != blank %} {{ attributes }}{% endif %}>
+  {%- if tile_image != blank -%}
+    {{ tile_image | image_url: width: 900 | image_tag: widths: '360,540,720,900', sizes: '(min-width: 1024px) 25vw, 50vw', loading: 'lazy', class: 'sd-tile__img', alt: '' }}
+  {%- endif -%}
+  <span class="sd-tile__body">
+    {%- if step != blank -%}<span class="sd-tile__step">{{ 'sd.steps.step' | t: number: step }}</span>{%- endif -%}
+    <h3 class="sd-tile__title">{{ collection.title | escape }}</h3>
+    <span class="sd-tile__count">{{ 'sd.steps.count' | t: count: collection.products_count }}</span>
+  </span>
+</a>
+
+{% schema %}
+{
+  "name": "t:sd.blocks.collection_tile",
+  "settings": [
+    { "type": "collection", "id": "collection", "label": "t:sd.settings.collection" }
+  ]
+}
+{% endschema %}
